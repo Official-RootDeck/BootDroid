@@ -1,0 +1,24 @@
+ABOUT THE DEVELOPER
+
+Developer / Publisher: Official-RootDeck
+Maintainer: MD.Nirob
+
+PROJECT
+BootDroid — an open-source Android disk-image management application.
+
+DEVELOPMENT
+Official-RootDeck develops Android and open-source software projects. BootDroid focuses on disk-image management and device-dependent USB Gadget workflows on compatible rooted Android devices.
+
+CONTACT
+Email: rootdeckdev01@gmail.com
+Instagram: @virus.exe.isback.again_
+Instagram URL: https://www.instagram.com/virus.exe.isback.again_/
+GitHub: https://github.com/Official-RootDeck/BootDroid
+
+PROJECT IDENTITY
+Application: BootDroid
+Android package: com.rootdeck.bootdroid
+License: GNU General Public License version 3.0 (GPL-3.0)
+
+OPEN SOURCE
+BootDroid is intended to be published under GPL-3.0. Redistribution and modification of covered code must follow the license terms and preserve applicable copyright and license notices.

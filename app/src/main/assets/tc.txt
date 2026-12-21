@@ -1,0 +1,54 @@
+BOOTDROID — TERMS AND CONDITIONS
+Last updated: 20 December 2026
+
+These Terms apply to BootDroid ("Application"), developed and published by Official-RootDeck. By installing or using the Application, you agree to these Terms. If you do not agree, do not use it.
+
+1. APPLICATION
+BootDroid is an Android application for managing disk-image files and, on compatible rooted devices, using supported Android USB Gadget functionality to present an image as USB storage. Features depend on the device, Android version, kernel, root implementation, and app build.
+
+2. ROOT AND DEVICE COMPATIBILITY
+Some features require root access and compatible kernel/USB Gadget support. Grant root permission only when you understand the requested operation. The Developer does not guarantee compatibility with every device, kernel, cable, adapter, or host computer.
+
+3. USER RESPONSIBILITY
+You are responsible for:
+- Keeping backups of important files and disk images.
+- Selecting the correct image, destination, and operation.
+- Checking whether an operation may overwrite, alter, expose, or make data unavailable.
+- Using only files and content you own or are authorized to use.
+- Complying with applicable laws and third-party rights.
+
+Disk-image writing and USB storage operations can cause data loss if used incorrectly. Verify the source and destination before confirming an operation.
+
+4. NO WARRANTY
+To the extent permitted by law, BootDroid is provided "AS IS", without warranties or guarantees of uninterrupted operation, error-free performance, compatibility, security, or fitness for a particular purpose. The GNU GPL version 3.0 also contains warranty and liability terms; see license.txt.
+
+5. LIMITATION OF LIABILITY
+To the maximum extent permitted by applicable law, the Developer is not liable for indirect, incidental, special, or consequential loss, including data loss, device malfunction, or service interruption arising from use or inability to use the Application. Nothing excludes liability that cannot legally be excluded.
+
+6. OPEN-SOURCE LICENSE
+Covered BootDroid program code is intended to be distributed under GNU General Public License version 3.0 (GPL-3.0). See license.txt. Third-party components may have separate licenses and notices.
+
+7. UPDATES
+The Developer may publish updates, change features, or discontinue support for a version. Updates may affect compatibility or functionality.
+
+8. THIRD-PARTY SOFTWARE
+Android system components and third-party software remain subject to their respective licenses and terms. The Developer does not control third-party products or services.
+
+9. UNINSTALLATION
+You may stop using BootDroid by uninstalling it. Files exported or saved outside the Application's private storage may remain and must be managed separately.
+
+10. CHANGES TO THESE TERMS
+These Terms may be revised in later releases. The date above identifies this version. Mandatory statutory and consumer rights remain unaffected.
+
+11. CONTACT
+Developer / Publisher: Official-RootDeck
+Maintainer: MD.Nirob
+Email: rootdeckdev01@gmail.com
+Instagram: @virus.exe.isback.again_
+Instagram URL: https://www.instagram.com/virus.exe.isback.again_/
+
+12. GOVERNING LAW
+Applicable law governs these Terms, subject to any mandatory rights that apply to you.
+
+NOTICE
+This is a general project terms document, not legal advice. The Developer should review it for the laws and distribution requirements applicable to each release.

@@ -1,0 +1,41 @@
+ABOUT BOOTDROID
+
+Application: BootDroid
+Package ID: com.rootdeck.bootdroid
+Developer / Publisher: Official-RootDeck
+Maintainer: MD.Nirob
+License: GNU General Public License version 3.0 (GPL-3.0)
+Root requirement: Required for root-dependent USB Gadget features.
+
+OVERVIEW
+BootDroid is an Android disk-image management application inspired by the concept of presenting disk images as USB storage. It manages image files and, where supported by the device and kernel, can use Android USB Gadget functionality.
+
+FEATURES
+Depending on the build and device compatibility, BootDroid may provide:
+- An image library for importing and managing disk-image files.
+- Image creation and inspection utilities.
+- Mount and eject controls for supported USB Gadget configurations.
+- Read-only and read/write modes where supported.
+- Support for ConfigFS and legacy Android USB implementations.
+- USB host workflows for writing images to compatible removable media.
+- A bundled informational image named BOOTDROID_INFO.img.
+
+BUNDLED INFORMATION IMAGE
+BOOTDROID_INFO.img is an informational, non-bootable image intended to contain BootDroid and developer information. It is not an operating-system installer and is not intended to boot a computer. The app is designed to extract the bundled asset into private app storage, validate it, and register it as a protected default image. It is intended to be mounted read-only by default.
+
+COMPATIBILITY
+Root-dependent features require a rooted Android device and compatible kernel functionality. USB Gadget support varies by device, Android release, kernel configuration, and vendor implementation. Installation or successful compilation does not guarantee that every feature works on every device.
+
+DATA SAFETY
+Always verify the selected image and destination before writing. Writing to the wrong storage device can overwrite existing data. Keep independent backups.
+
+SOURCE AND LICENSE
+BootDroid project code is intended to be released under GPL-3.0. See license.txt for the full license. Consult the project repository for corresponding source code and third-party notices.
+
+PROJECT IDENTITY
+Package: com.rootdeck.bootdroid
+Publisher: Official-RootDeck
+Email: rootdeckdev01@gmail.com
+Instagram: @virus.exe.isback.again_
+Instagram URL: https://www.instagram.com/virus.exe.isback.again_/
+Repository: https://github.com/Official-RootDeck/BootDroid

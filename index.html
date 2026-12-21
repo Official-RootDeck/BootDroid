@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111315">
+<meta name="description" content="BootDroid by Official-RootDeck: root-required Android image management and USB workflows. Version 1.4.8.12.">
+<title>BootDroid — Official-RootDeck</title>
+<meta name="application-name" content="BootDroid">
+<meta name="author" content="Official-RootDeck">
+<style>
+:root{color-scheme:dark;--bg:#111315;--surface:#191c1f;--surface2:#202428;--line:#30363b;--text:#edf0f2;--muted:#a4adb5;--soft:#77818a;--link:#c5d8e6;--max:1100px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(17,19,21,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:750;font-size:19px;letter-spacing:-.03em}.mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid #68737c;border-radius:8px}.links{display:flex;gap:20px}.links a{font-size:13px;font-weight:600;color:var(--muted)}.links a:hover{color:var(--text);text-decoration:none}#menu{display:none;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:7px}
+.hero{padding:92px 0 76px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--soft)}h1{font-size:clamp(44px,7vw,72px);line-height:1.02;letter-spacing:-.055em;margin:16px 0}.lead{max-width:690px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 17px;border:1px solid #69747d;border-radius:8px;background:#e6ebef;color:#171a1d;font-size:13px;font-weight:700}.btn:hover{background:#fff;text-decoration:none}.btn.alt{background:transparent;color:var(--text);border-color:var(--line)}.btn.alt:hover{background:var(--surface2)}.meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--soft);font-size:12px;margin-top:30px}
+section{padding:68px 0;border-bottom:1px solid var(--line)}.head{max-width:700px;margin-bottom:28px}h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.04em;line-height:1.2;margin:8px 0 10px}.intro{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:21px}.card h3{font-size:16px;margin:0 0 8px}.card p{font-size:14px;color:var(--muted);margin:0}.num{font-size:11px;color:var(--soft);font-weight:750;margin-bottom:16px}.note,.warning{margin-top:17px;padding:15px 18px;border-left:2px solid #7d8992;background:#171a1d;color:var(--muted);font-size:13px}
+.doclist{display:grid;grid-template-columns:1fr 1fr;gap:12px}.doc{display:flex;justify-content:space-between;gap:14px;padding:17px 19px;background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--text)}.doc:hover{border-color:#68737c;text-decoration:none}.doc small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.arrow{color:var(--soft)}
+.steps{display:grid;gap:11px;counter-reset:step}.step{counter-increment:step;display:grid;grid-template-columns:42px 1fr;gap:14px;padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}.step:before{content:counter(step,decimal-leading-zero);font-size:12px;color:var(--soft);font-weight:750}.step h3{margin:0 0 4px;font-size:15px}.step p{margin:0;color:var(--muted);font-size:13px}.warning{border:1px solid #625b46;border-radius:8px;background:#211f19;color:#d0c8b5}code{background:#101214;border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.faq{display:grid;gap:10px}details{border:1px solid var(--line);border-radius:9px;background:var(--surface)}summary{cursor:pointer;padding:16px 18px;font-size:14px;font-weight:650;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right;color:var(--muted);font-size:18px}details[open] summary:after{content:"−"}.answer{padding:0 18px 16px;color:var(--muted);font-size:13px}.answer p{margin:0}
+.release{grid-column:span 2}.tag{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:3px 7px;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}.release p{margin-bottom:14px}.release-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:650}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:26px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}.contact p{max-width:600px;color:var(--muted);font-size:14px;margin:6px 0 0}footer{padding:26px 0;color:var(--soft);font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footlinks{display:flex;gap:17px;flex-wrap:wrap}
+.icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand .icon{width:19px;height:19px}
+.doc .icon{color:var(--muted)}
+
+@media(max-width:800px){.links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column}.links.open{display:flex}#menu{display:block}.grid{grid-template-columns:1fr 1fr}.contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}.hero{padding:68px 0 55px}.lead{font-size:16px}section{padding:52px 0}.grid,.doclist{grid-template-columns:1fr}.release{grid-column:auto}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand-icon{width:18px;height:18px;vertical-align:middle}
+.external-icon{width:14px;height:14px;margin-left:4px}
+.contact-links{display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:17px}
+.contact-links a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650}
+.contact-links a:hover{text-decoration:underline}
+.distribution{margin-top:18px}
+.distribution strong{display:block;font-size:12px;color:var(--muted);margin-bottom:9px}
+.store-list{display:flex;flex-wrap:wrap;gap:7px}
+.store-list span{border:1px solid var(--line);border-radius:6px;padding:5px 9px;color:var(--muted);font-size:11px}
+.legal-note{margin-top:5px;color:var(--soft);font-size:11px}
+.legal-link{appearance:none;border:0;padding:0;background:none;color:var(--link);font:inherit;font-size:12px;cursor:pointer}
+.legal-link:hover{text-decoration:underline}
+.legal-dialog{width:min(850px,calc(100% - 28px));max-width:850px;max-height:min(86vh,900px);padding:0;border:1px solid #424a50;border-radius:12px;background:#15181a;color:var(--text);box-shadow:0 24px 80px #0009}
+.legal-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 20px;background:#191c1f;border-bottom:1px solid var(--line)}
+.dialog-head h2{font-size:19px;margin:0}
+.dialog-close{padding:7px 11px;border:1px solid var(--line);border-radius:7px;background:#202428;color:var(--text);cursor:pointer}
+.dialog-content{max-height:calc(86vh - 70px);overflow:auto;padding:22px}
+.dialog-content pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d3d9de}
+.privacy-content{font-size:14px;color:var(--muted);line-height:1.7}
+.privacy-content h2{font-size:23px;color:var(--text);margin:0 0 4px}
+.privacy-content h3{font-size:15px;color:var(--text);margin:22px 0 6px}
+.privacy-content p{margin:7px 0}
+.privacy-content .legal-effective,.privacy-content .legal-disclaimer{font-size:12px;color:var(--soft)}
+@media(max-width:560px){.dialog-content{padding:16px}.dialog-head{padding:14px 16px}.footlinks{row-gap:10px}}
+
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4.5h9.5a4 4 0 0 1 0 8H5z"/><path d="M5 12.5h10a4 4 0 0 1 0 8H5z"/></svg></span>BootDroid</a><div class="links" id="links"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#documentation">Docs</a><a href="#installation">Install</a><a href="#faq">FAQ</a><a href="#releases">Releases</a><a href="#contact">Contact</a></div><button id="menu" aria-expanded="false" aria-controls="links">Menu</button></nav></header>
+<div class="hero" id="top"><div class="wrap"><div class="eyebrow">Open-source Android project</div><h1>BootDroid</h1><p class="lead">An Android project focused on disk-image management and USB boot workflows. Explore the project, review its capabilities, and find documentation and release resources in one place.</p><div class="actions"><a class="btn" href="https://github.com/Official-RootDeck/BootDroid" target="_blank" rel="noopener noreferrer">View source code</a><a class="btn alt" href="#documentation">Explore documentation</a></div><div class="meta"><span>Open source</span><span>Android</span><span>Official-RootDeck project</span></div></div></div>
+<main>
+<section id="overview"><div class="wrap"><div class="head"><div class="kicker">01 / Project</div><h2>Project Overview</h2><p class="intro">BootDroid is a root-required Android application for disk-image management and USB boot workflows. It provides a single interface for managing image files and working with supported USB gadget modes on compatible devices.</p></div><div class="grid"><article class="card"><div class="num">PROJECT GOAL</div><h3>Image management</h3><p>Organise and manage disk-image files from an Android application.</p></article><article class="card"><div class="num">WORKFLOW</div><h3>USB integration</h3><p>Connect image workflows with compatible Android USB gadget capabilities.</p></article><article class="card"><div class="num">DEVELOPMENT</div><h3>Open development</h3><p>Source code, issues, project changes and release updates are maintained through the repository.</p></article></div>
+<div class="grid" style="margin-top:14px">
+<article class="card"><div class="num">ANDROID REQUIREMENTS</div><h3>Minimum SDK 21</h3><p>Android 5.0 (API level 21) or newer.</p></article>
+<article class="card"><div class="num">TARGET SDK</div><h3>Target SDK 36</h3><p>Built targeting Android API level 36.</p></article>
+<article class="card"><div class="num">CURRENT RELEASE</div><h3>Version 1.4.8.12</h3><p>Version code: 14812 · Root access required.</p></article>
+</div></div></section>
+<section id="features"><div class="wrap"><div class="head"><div class="kicker">02 / Capabilities</div><h2>Features and Capabilities</h2><p class="intro">BootDroid requires root access. Individual capabilities still depend on the Android build, kernel configuration, USB hardware and the installed app version.</p></div><div class="grid">
+<article class="card"><div class="num">01</div><h3>Image library</h3><p>Browse and manage disk-image files from the app.</p></article>
+<article class="card"><div class="num">02</div><h3>Image creation</h3><p>Tools for creating blank image files for supported workflows.</p></article>
+<article class="card"><div class="num">03</div><h3>Image inspection</h3><p>Inspect image details and available partition or filesystem information where supported.</p></article>
+<article class="card"><div class="num">04</div><h3>USB workflows</h3><p>Work with supported USB gadget modes on compatible, appropriately configured devices.</p></article>
+<article class="card"><div class="num">05</div><h3>Root integration</h3><p>Root access is required by BootDroid for its privileged system and USB operations.</p></article>
+<article class="card"><div class="num">06</div><h3>Diagnostics</h3><p>Review application logs and diagnostic information when troubleshooting.</p></article></div><div class="note">These are project-level capability descriptions, not a guarantee that every function works on every device. Check the repository and release notes for current implementation status.</div></div></section>
+<section id="documentation"><div class="wrap"><div class="head"><div class="kicker">03 / Resources</div><h2>Documentation</h2><p class="intro">Use the repository as the authoritative source for technical documentation, setup notes and project changes.</p></div><div class="doclist">
+<a class="doc" href="https://github.com/Official-RootDeck/BootDroid" target="_blank" rel="noopener noreferrer"><span><strong>Project repository</strong><small>Source code, README and project files</small></span><span class="arrow"><svg class="icon external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></span></a>
+<a class="doc" href="https://github.com/Official-RootDeck/BootDroid/issues" target="_blank" rel="noopener noreferrer"><span><strong>Issues and support</strong><small>Known problems and technical discussions</small></span><span class="arrow"><svg class="icon external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></span></a>
+<a class="doc" href="https://github.com/Official-RootDeck/BootDroid/releases" target="_blank" rel="noopener noreferrer"><span><strong>Release notes</strong><small>Published builds and version history</small></span><span class="arrow"><svg class="icon external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></span></a>
+<a class="doc" href="https://github.com/Official-RootDeck" target="_blank" rel="noopener noreferrer"><span><strong>Official-RootDeck organisation</strong><small>More open-source projects</small></span><span class="arrow"><svg class="icon external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></span></a></div></div></section>
+<section id="installation"><div class="wrap"><div class="head"><div class="kicker">04 / Getting started</div><h2>Installation Guide</h2><p class="intro">Follow the instructions for the exact release you intend to install. Download builds only from a source you trust.</p></div><div class="steps">
+<div class="step"><div><h3>Check device compatibility</h3><p>BootDroid requires a rooted device. Minimum supported Android version is Android 5.0 (API 21); the app targets API 36. Also review USB gadget and kernel compatibility.</p></div></div>
+<div class="step"><div><h3>Download a published release</h3><p>Open <a href="https://github.com/Official-RootDeck/BootDroid/releases" target="_blank" rel="noopener noreferrer">BootDroid Releases</a> and select the appropriate APK, if one is available.</p></div></div>
+<div class="step"><div><h3>Verify the download</h3><p>Check any checksum, signature or verification information supplied with the release.</p></div></div>
+<div class="step"><div><h3>Install and review permissions</h3><p>Install the APK and grant only the permissions required by the features you intend to use.</p></div></div>
+<div class="step"><div><h3>Read setup notes</h3><p>Follow the release-specific setup instructions. Test with non-critical data before relying on image-writing or USB workflows.</p></div></div></div><div class="warning"><strong>Important:</strong> USB gadget support and privileged operations vary by device and Android build. Installing BootDroid does not guarantee compatibility. Image-writing operations can overwrite data; verify the target carefully before proceeding.</div></div></section>
+<section id="faq"><div class="wrap"><div class="head"><div class="kicker">05 / Help</div><h2>Frequently Asked Questions</h2><p class="intro">General answers to common project questions. Consult the repository for device- and version-specific details.</p></div><div class="faq">
+<details><summary>Does BootDroid work on every Android device?</summary><div class="answer"><p>BootDroid requires root access and Android 5.0 (API 21) or newer. USB gadget functions and kernel configuration still differ between devices, so check the compatibility notes for your device and build.</p></div></details>
+<details><summary>Is root access required?</summary><div class="answer"><p>Yes. Root access is a requirement for BootDroid. USB gadget functions may additionally depend on kernel and device support.</p></div></details>
+<details><summary>Can BootDroid write every operating-system image?</summary><div class="answer"><p>Image formats and boot methods are not universally interchangeable. Support depends on image layout, filesystem, target device and the implementation in the installed build. Refer to current feature documentation.</p></div></details>
+<details><summary>Why is a USB feature unavailable on my device?</summary><div class="answer"><p>The device kernel, USB controller, gadget configuration or vendor implementation may not expose the required functionality. Include device details and relevant app logs when reporting the issue.</p></div></details>
+<details><summary>Where can I report a bug or request a feature?</summary><div class="answer"><p>Use <a href="https://github.com/Official-RootDeck/BootDroid/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Include the app version, device model, Android version and relevant logs. Remove personal or sensitive information before posting.</p></div></details>
+<details><summary>Where can I find the latest version?</summary><div class="answer"><p>Check the official <a href="https://github.com/Official-RootDeck/BootDroid/releases" target="_blank" rel="noopener noreferrer">GitHub Releases page</a>. Do not assume an unofficial build is an official stable release.</p></div></details>
+</div></div></section>
+<section id="releases"><div class="wrap"><div class="head"><div class="kicker">06 / Versions</div><h2>Release Information</h2><p class="intro">Version numbers, downloadable files and change history should be taken from the official repository.</p></div><div class="grid"><article class="card release"><span class="tag">Current release</span><h3>Version 1.4.8.12</h3><p>Version code <strong>14812</strong>. The release is published through GitHub and is also distributed via APKPure, Samsung Store, Amazon Appstore and F-Droid. Store listing availability and update timing may vary by region.</p><div class="release-links"><a href="https://github.com/Official-RootDeck/BootDroid/releases" target="_blank" rel="noopener noreferrer">GitHub releases <svg class="icon external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></a><a href="https://github.com/Official-RootDeck/BootDroid/commits" target="_blank" rel="noopener noreferrer">Commit history <svg class="icon external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></a></div><div class="distribution">
+<strong>Distribution channels</strong>
+<div class="store-list">
+<span>GitHub</span><span>APKPure</span><span>Samsung Store</span><span>Amazon Appstore</span><span>F-Droid</span>
+</div>
+</div></article><article class="card"><div class="num">BEFORE UPDATING</div><h3>Update checklist</h3><p>Read the changelog, review known issues, back up important image files and follow migration instructions included with the release.</p></article></div></div></section>
+<section id="contact"><div class="wrap"><div class="head"><div class="kicker">07 / Community</div><h2>Contact Information</h2><p class="intro">For project support, bug reports and feature discussions, use the public project channels below.</p></div><div class="contact">
+<div>
+<h3 style="margin:0">BootDroid · Official-RootDeck</h3>
+<p>For support, bug reports, feature requests and other project enquiries, use the public contact channels below.</p>
+<div class="contact-links">
+<a href="mailto:rootdeckdev01@gmail.com"><svg class="icon brand-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="4.5" width="18.4" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>rootdeckdev01@gmail.com</span></a>
+<a href="https://www.instagram.com/virus.exe.isback.again_/" target="_blank" rel="noopener noreferrer"><svg class="icon brand-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.6" r=".8" fill="currentColor" stroke="none"/></svg><span>@virus.exe.isback.again_</span></a>
+<a href="https://github.com/Official-RootDeck/BootDroid/issues" target="_blank" rel="noopener noreferrer"><svg class="icon brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .72 2.08.51 2.59.39.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.27-2.61 5.21-5.1 5.49.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span>BootDroid issues</span></a>
+</div>
+</div>
+<div class="actions" style="margin:0">
+<a class="btn" href="mailto:rootdeckdev01@gmail.com">Email Official-RootDeck</a>
+<a class="btn alt" href="https://github.com/Official-RootDeck/BootDroid/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+</div>
+</div></div></section>
+</main>
+<footer>
+<div class="wrap foot">
+<div>
+<div>Copyright © <span id="year"></span> BootDroid · Official-RootDeck. All rights reserved, except for rights granted under the GNU GPL-3.0 and applicable third-party licences.</div>
+<div class="legal-note">BootDroid source code is licensed under GNU General Public License v3.0.</div>
+</div>
+<div class="footlinks">
+<a href="https://github.com/Official-RootDeck/BootDroid" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://github.com/Official-RootDeck/BootDroid/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+<button type="button" class="legal-link" data-dialog="termsDialog">Terms and Conditions</button>
+<button type="button" class="legal-link" data-dialog="licenseDialog">License</button>
+<button type="button" class="legal-link" data-dialog="privacyDialog">Privacy Policy</button>
+<a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/><path d="M12 8v12"/></svg></a>
+</div>
+</div>
+</footer>
+
+<dialog class="legal-dialog" id="termsDialog" aria-labelledby="termsTitle">
+<div class="dialog-head"><h2 id="termsTitle">Terms and Conditions</h2><button type="button" class="dialog-close" data-close aria-label="Close terms and conditions">Close</button></div>
+<div class="dialog-content"><pre>BOOTDROID — TERMS AND CONDITIONS
+
+Effective Date: December 14, 2026
+Application: BootDroid
+Developer: Official-RootDeck
+Source Code License: GNU General Public License v3.0 (GPL-3.0)
+
+---
+
+1. ACCEPTANCE OF TERMS
+
+By downloading, installing, accessing, or using BootDroid, you acknowledge that you have read and understood these Terms and Conditions.
+
+If you do not agree with these terms, discontinue use of the application.
+
+These Terms apply to the BootDroid application and services provided by Official-RootDeck, subject to applicable law.
+
+2. ABOUT BOOTDROID
+
+BootDroid is an Android application designed to provide image management and operating-system image writing functionality.
+
+Depending on the version and device configuration, features may include:
+
+- Operating-system image management.
+- Image file creation and storage.
+- Image writing to supported storage devices.
+- USB-related functionality.
+- Device and storage compatibility checks.
+- Other related utilities.
+
+Features may change between releases.
+
+3. OPEN-SOURCE LICENSING
+
+BootDroid is distributed under the GNU General Public License version 3.0 (GPL-3.0).
+
+Users may use, inspect, modify, and redistribute the source code in accordance with the GPL-3.0.
+
+These Terms do not override, restrict, or replace rights granted under GPL-3.0.
+
+If any provision of these Terms conflicts with the GPL-3.0 regarding rights to the covered source code, the GPL-3.0 governs those rights.
+
+Third-party components remain subject to their respective licences.
+
+4. USER RESPONSIBILITIES
+
+You are responsible for:
+
+- Using BootDroid in compliance with applicable laws.
+- Understanding the functionality of operations before executing them.
+- Selecting the correct storage device and image file.
+- Maintaining backups of important information.
+- Ensuring that you have authorization to access and modify the devices and storage media you use.
+- Using compatible hardware and supported Android configurations.
+- Obtaining any permissions required by your operating system.
+
+You must not use BootDroid to violate another person's rights or gain unauthorized access to devices or information.
+
+5. STORAGE AND DATA LOSS DISCLAIMER
+
+Certain operations performed through BootDroid may modify, overwrite, format, or otherwise affect storage devices.
+
+Incorrect selections, incompatible hardware, interrupted operations, software defects, or unexpected device behavior may result in data loss or storage corruption.
+
+YOU ARE RESPONSIBLE FOR VERIFYING YOUR TARGET DEVICE AND MAINTAINING APPROPRIATE BACKUPS BEFORE PERFORMING STORAGE OPERATIONS.
+
+Official-RootDeck does not guarantee that data can be recovered after an unsuccessful or interrupted operation.
+
+6. DEVICE COMPATIBILITY
+
+BootDroid may depend on:
+
+- Android operating-system versions.
+- Device manufacturers and hardware implementations.
+- USB host and peripheral capabilities.
+- Storage controller behavior.
+- Kernel capabilities.
+- Root permissions, which are required by BootDroid.
+- Bootloader and firmware configurations.
+
+Not every feature is guaranteed to work on every Android device.
+
+Official-RootDeck does not guarantee compatibility with every device, operating-system image, storage medium, or hardware configuration.
+
+7. ROOT ACCESS AND SYSTEM PERMISSIONS
+
+BootDroid requires root access for its privileged system and USB operations. Other Android permissions may also be needed for specific features.
+
+You are responsible for understanding the permissions you grant.
+
+Official-RootDeck does not guarantee that granting root access or other elevated permissions will be safe on every device.
+
+You acknowledge that incorrectly configured system permissions or third-party modifications may affect device stability and security.
+
+8. OPERATING-SYSTEM IMAGES AND THIRD-PARTY MATERIAL
+
+BootDroid may support the management or writing of operating-system images created by third parties.
+
+Official-RootDeck does not claim ownership of third-party operating systems, distributions, trademarks, logos, or copyrighted materials.
+
+You are responsible for obtaining image files from legitimate sources and complying with their respective licences and distribution requirements.
+
+BootDroid does not automatically grant rights to third-party operating systems or software.
+
+9. NO WARRANTY
+
+BOOTDROID IS PROVIDED "AS IS", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
+
+Official-RootDeck does not guarantee:
+
+- Uninterrupted operation.
+- Error-free performance.
+- Compatibility with all devices.
+- Successful completion of every image-writing operation.
+- Security against every possible vulnerability.
+- Fitness for a particular purpose.
+- Accuracy or reliability of third-party image files.
+
+The software is provided under the warranty disclaimer contained in GPL-3.0, including Section 15.
+
+10. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OFFICIAL-ROOTDECK SHALL NOT BE LIABLE FOR DAMAGES ARISING FROM THE USE OR INABILITY TO USE BOOTDROID.
+
+This includes, where legally excludable:
+
+- Loss of data.
+- Storage corruption.
+- Device malfunction.
+- Failed image-writing operations.
+- Software incompatibility.
+- Loss of profits.
+- Indirect or consequential damages.
+
+Nothing in these Terms excludes liability that cannot legally be excluded under applicable law.
+
+This section does not replace or modify the liability provisions of GPL-3.0 concerning the licensed software.
+
+11. THIRD-PARTY SERVICES AND COMPONENTS
+
+BootDroid may integrate with or depend on third-party software, libraries, services, or repositories.
+
+Such components may be governed by independent licences and terms.
+
+Official-RootDeck is not responsible for the availability, reliability, policies, or functionality of independently operated third-party services, except where applicable law provides otherwise.
+
+12. UPDATES AND MODIFICATIONS
+
+Official-RootDeck may release updates, improvements, security fixes, or feature changes.
+
+There is no guarantee that every feature will remain available or that updates will be released on a particular schedule.
+
+Previous versions may have different functionality and compatibility.
+
+13. TRADEMARKS AND OFFICIAL AFFILIATION
+
+BootDroid and Official-RootDeck names and branding must not be used in a manner that falsely suggests official endorsement, sponsorship, or affiliation.
+
+The GPL-3.0 grants copyright permissions; it does not automatically grant trademark permissions.
+
+14. PRIVACY
+
+Your use of BootDroid is also subject to its Privacy Policy.
+
+The Privacy Policy must accurately describe the application's actual data collection, processing, storage, and sharing practices.
+
+Where applicable, permissions and data processing must be explained to users.
+
+15. TERMINATION AND ACCESS
+
+You may stop using BootDroid at any time.
+
+Official-RootDeck may discontinue hosted services or distribution channels where applicable.
+
+Nothing in these Terms is intended to terminate or restrict rights that recipients have under GPL-3.0.
+
+16. CHANGES TO THESE TERMS
+
+These Terms may be updated when necessary.
+
+Updated versions will include a revised effective date.
+
+Continued use after an update constitutes acceptance only to the extent permitted by applicable law.
+
+Material changes should be communicated appropriately.
+
+17. GOVERNING LAW
+
+These Terms are subject to applicable laws and regulations.
+
+Where legally appropriate, disputes shall be handled by a competent court with jurisdiction.
+
+Nothing in this section removes mandatory consumer protections or other rights provided by applicable law.
+
+18. CONTACT AND LEGAL NOTICES
+
+For questions, legal notices, licensing questions, or concerns regarding BootDroid, contact:
+
+Developer: Official-RootDeck
+Project: BootDroid
+Source Code License: GNU GPL-3.0
+Contact: rootdeckdev01@gmail.com
+Repository: https://github.com/Official-RootDeck/BootDroid
+
+---
+
+BootDroid
+Developed by Official-RootDeck.
+
+Copyright © 2026 Official-RootDeck.
+
+Licensed under the GNU General Public License v3.0.</pre></div>
+</dialog>
+<dialog class="legal-dialog" id="licenseDialog" aria-labelledby="licenseTitle">
+<div class="dialog-head"><h2 id="licenseTitle">GNU General Public License v3.0</h2><button type="button" class="dialog-close" data-close aria-label="Close license">Close</button></div>
+<div class="dialog-content"><pre>GNU GENERAL PUBLIC LICENSE
+                   Version 3, 29 June 2007
+
+Copyright (C) 2007 Free Software Foundation, Inc.
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+                        Preamble
+
+The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works. By contrast,
+the GNU General Public License is intended to guarantee your freedom
+to share and change all versions of a program--to make sure it remains
+free software for all its users.
+
+When we speak of free software, we are referring to freedom, not
+price. Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights. Therefore, you
+have certain responsibilities if you distribute copies of the software,
+or if you modify it: responsibilities to respect the freedom of others.
+
+For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received. You must make sure that they, too, receive
+or can get the source code. And you must show them these terms so they
+know their rights.
+
+Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software. For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so. This is fundamentally incompatible with the aim of protecting
+users' freedom to change the software. The systematic pattern of such
+abuse occurs in the area of products for individuals to use, which is
+precisely where it is most unacceptable. Therefore, we have designed
+this version of the GPL to prohibit the practice for those products.
+If such problems arise substantially in other domains, we stand ready
+to extend this provision to those domains in future versions of the
+GPL, as needed to protect the freedom of users.
+
+Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish
+to avoid the special danger that patents applied to a free program
+could make it effectively proprietary. To prevent this, the GPL assures
+that patents cannot be used to render the program non-free.
+
+The precise terms and conditions for copying, distribution and
+modification follow.
+
+                TERMS AND CONDITIONS
+
+0. Definitions.
+
+"This License" refers to version 3 of the GNU General Public License.
+
+"Copyright" also means copyright-like laws that apply to other kinds
+of works, such as semiconductor masks.
+
+"The Program" refers to any copyrightable work licensed under this
+License. Each licensee is addressed as "you". "Licensees" and
+"recipients" may be individuals or organizations.
+
+To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of
+an exact copy. The resulting work is called a "modified version" of
+the earlier work or a work "based on" the earlier work.
+
+A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy. Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and other activities in certain countries as well.
+
+To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies. Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and
+(2) tells the user that there is no warranty for the work (except to
+the extent that warranties are provided), that licensees may convey
+the work under this License, and how to view a copy of this License.
+
+1. Source Code.
+
+The "source code" for a work means the preferred form of the work
+for making modifications to it. "Object code" means any non-source
+form of a work.
+
+A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.
+
+The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts
+to control those activities. However, it does not include the work's
+System Libraries, or general-purpose tools or generally available
+free programs which are used unmodified in performing those activities
+but which are not part of the work. For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+The Corresponding Source need not include anything that users can
+regenerate automatically from other parts of the Corresponding Source.
+
+The Corresponding Source for a work in source code form is that
+same work.
+
+2. Basic Permissions.
+
+All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met. This License explicitly affirms your unlimited
+permission to run the unmodified Program. The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work. This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+You may make, run and propagate covered works that you do not convey,
+without conditions so long as your license otherwise remains in force.
+You may convey covered works to others for the sole purpose of having
+them make modifications exclusively for you, or provide you with
+facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright. Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+Conveying under any other circumstances is permitted solely under
+the conditions stated below. Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such measures.
+
+When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation
+or modification of the work as a means of enforcing, against the
+work's users, your or third parties' legal rights to forbid
+circumvention of technological measures.
+
+4. Conveying Verbatim Copies.
+
+You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+5. Conveying Modified Source Versions.
+
+You may convey a work based on the Program, or the modifications
+to produce it from the Program, in the form of source code under
+the terms of section 4, provided that you also meet all of these
+conditions:
+
+a) The work must carry prominent notices stating that you modified
+it, and giving a relevant date.
+
+b) The work must carry prominent notices stating that it is released
+under this License and any conditions added under section 7. This
+requirement modifies the requirement in section 4 to "keep intact
+all notices".
+
+c) You must license the entire work, as a whole, under this License
+to anyone who comes into possession of a copy. This License will
+therefore apply, along with any applicable section 7 additional
+terms, to the whole of the work, and all its parts, regardless of
+how they are packaged. This License gives no permission to license
+the work in any other way, but it does not invalidate such permission
+if you have separately received it.
+
+d) If the work has interactive user interfaces, each must display
+Appropriate Legal Notices; however, if the Program has interactive
+interfaces that do not display Appropriate Legal Notices, your work
+need not make them do so.
+
+A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it to form a larger program, in or
+on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit. Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+6. Conveying Non-Source Forms.
+
+You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the machine-readable
+Corresponding Source under the terms of this License, in one of these
+ways:
+
+a) Convey the object code in, or embodied in, a physical product
+(including a physical distribution medium), accompanied by the
+Corresponding Source fixed on a durable physical medium customarily
+used for software interchange.
+
+b) Convey the object code in, or embodied in, a physical product
+(including a physical distribution medium), accompanied by a written
+offer, valid for at least three years and valid for as long as you
+offer spare parts or customer support for that product model, to give
+anyone who possesses the object code either (1) a copy of the
+Corresponding Source for all the software in the product that is
+covered by this License, on a durable physical medium customarily
+used for software interchange, for a price no more than your
+reasonable cost of physically performing this conveying of source,
+or (2) access to copy the Corresponding Source from a network server
+at no charge.
+
+c) Convey individual copies of the object code with a copy of the
+written offer to provide the Corresponding Source. This alternative
+is allowed only occasionally and noncommercially, and only if you
+received the object code with such an offer, in accord with subsection
+6b.
+
+d) Convey the object code by offering access from a designated place
+(gratis or for a charge), and offer equivalent access to the
+Corresponding Source in the same way through the same place at no
+further charge. You need not require recipients to copy the
+Corresponding Source along with the object code. If the place to copy
+the object code is a network server, the Corresponding Source may
+be on a different server (operated by you or a third party) that
+supports equivalent copying facilities, provided you maintain clear
+directions next to the object code saying where to find the
+Corresponding Source. Regardless of what server hosts the
+Corresponding Source, you remain obligated to ensure that it is
+available for as long as needed to satisfy these requirements.
+
+e) Convey the object code using peer-to-peer transmission, provided
+you inform other peers where the object code and Corresponding Source
+of the work are being offered to the general public at no charge
+under subsection 6d.
+
+A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+7. Additional Terms.
+
+"Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program
+shall be treated as though they were included in this License, to
+the extent that they are valid under applicable law. If additional
+permissions apply only to part of the Program, that part may be
+used separately under those permissions, but the entire Program
+remains governed by this License without regard to the additional
+permissions.
+
+When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part
+of it. (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.) You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+Notwithstanding any other provision of this License, for material
+you add to a covered work, you may (if authorized by the copyright
+holders of that material) supplement the terms of this License with
+terms:
+
+a) Disclaiming warranty or limiting liability differently from the
+terms of sections 15 and 16 of this License; or
+
+b) Requiring preservation of specified reasonable legal notices or
+author attributions in that material or in the Appropriate Legal
+Notices displayed by works containing it; or
+
+c) Prohibiting misrepresentation of the origin of that material,
+or requiring that modified versions of such material be marked in
+reasonable ways as different from the original version; or
+
+d) Limiting the use for publicity purposes of names of licensors
+or authors of the material; or
+
+e) Declining to grant rights under trademark law for use of some
+trade names, trademarks, or service marks; or
+
+f) Requiring indemnification of licensors and authors of that
+material by anyone who conveys the material (or modified versions
+of it) with contractual assumptions of liability to the recipient,
+for any liability that these contractual assumptions directly impose
+on those licensors and authors.
+
+All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10. If the Program as
+you received it, or any part of it, contains a notice stating that
+it is governed by this License along with a term that is a further
+restriction, you may remove that term. If a license document contains
+a further restriction but permits relicensing or conveying under
+this License, you may add to a covered work material governed by
+the terms of that license document, provided that the further
+restriction does not survive such relicensing or conveying.
+
+If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+Additional terms, permissive or non-permissive, may be stated in
+the form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+8. Termination.
+
+You may not propagate or modify a covered work except as expressly
+provided under this License. Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights
+under this License (including any patent licenses granted under the
+third paragraph of section 11).
+
+However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the
+copyright holder fails to notify you of the violation by some
+reasonable means prior to 60 days after the cessation.
+
+Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from
+that copyright holder, and you cure the violation prior to 30 days
+after your receipt of the notice.
+
+Termination of your rights under this section does not terminate
+the licenses of parties who have received copies or rights from you
+under this License. If your rights have been terminated and not
+permanently reinstated, you do not qualify to receive new licenses
+for the same material under section 10.
+
+9. Acceptance Not Required for Having Copies.
+
+You are not required to accept this License in order to receive or
+run a copy of the Program. Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance. However,
+nothing other than this License grants you permission to propagate
+or modify any covered work. These actions infringe copyright if you
+do not accept this License. Therefore, by modifying or propagating
+a covered work, you indicate your acceptance of this License to do so.
+
+10. Automatic Licensing of Downstream Recipients.
+
+Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License. You are not responsible
+for enforcing compliance by third parties.
+
+An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing
+an organization, or merging organizations. If propagation of a
+covered work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or
+could give under the previous paragraph, plus a right to possession
+of the Corresponding Source of the work from the predecessor in
+interest, if the predecessor has it or can get it with reasonable
+efforts.
+
+You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License. For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate
+litigation (including a cross-claim or counterclaim in a lawsuit)
+alleging that any patent claim is infringed by making, using,
+selling, offering for sale, or importing the Program or any portion
+of it.
+
+11. Patents.
+
+A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.
+The work thus licensed is called the contributor's "contributor
+version".
+
+A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired
+or hereafter acquired, that would be infringed by some manner,
+permitted by this License, of making, using, or selling its
+contributor version, but do not include claims that would be
+infringed only as a consequence of further modification of the
+contributor version. For purposes of this definition, "control"
+includes the right to grant patent sublicenses in a manner consistent
+with the requirements of this License.
+
+Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify
+and propagate the contents of its contributor version.
+
+In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not
+to sue for patent infringement). To "grant" such a patent license
+to a party means to make such an agreement or commitment not to
+enforce a patent against the party.
+
+If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through
+a publicly available network server or other readily accessible
+means, then you must either (1) cause the Corresponding Source to
+be so available, or (2) arrange to deprive yourself of the benefit
+of the patent license for this particular work, or (3) arrange, in
+a manner consistent with the requirements of this License, to extend
+the patent license to downstream recipients. "Knowingly relying"
+means you have actual knowledge that, but for the patent license,
+your conveying the covered work in a country, or your recipient's
+use of the covered work in a country, would infringe one or more
+identifiable patents in that country that you have reason to believe
+are valid.
+
+If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of,
+a covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate,
+modify or convey a specific copy of the covered work, then the
+patent license you grant is automatically extended to all recipients
+of the covered work and works based on it.
+
+A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that
+are specifically granted under this License. You may not convey
+a covered work if you are a party to an arrangement with a third
+party that is in the business of distributing software, under which
+you make payment to the third party based on the extent of your
+activity of conveying the work, and under which the third party
+grants, to any of the parties who would receive the covered work
+from you, a discriminatory patent license (a) in connection with
+copies of the covered work conveyed by you (or copies made from
+those copies), or (b) primarily for and in connection with specific
+products or compilations that contain the covered work, unless
+you entered into that arrangement, or that patent license was
+granted, prior to 28 March 2007.
+
+Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+12. No Surrender of Others' Freedom.
+
+If conditions are imposed on you (whether by court order, agreement
+or otherwise) that contradict the conditions of this License, they
+do not excuse you from the conditions of this License. If you cannot
+convey a covered work so as to satisfy simultaneously your obligations
+under this License and any other pertinent obligations, then as a
+consequence you may not convey it at all. For example, if you agree
+to terms that obligate you to collect a royalty for further conveying
+from those to whom you convey the Program, the only way you could
+satisfy both those terms and this License would be to refrain entirely
+from conveying the Program.
+
+13. Use with the GNU Affero General Public License.
+
+Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a
+single combined work, and to convey the resulting work. The terms
+of this License will continue to apply to the part which is the
+covered work, but the special requirements of the GNU Affero General
+Public License, section 13, concerning interaction through a
+computer network will apply to the combination as such.
+
+14. Revised Versions of this License.
+
+The Free Software Foundation may publish revised and/or new versions
+of the GNU General Public License from time to time. Such new versions
+will be similar in spirit to the present version, but may differ in
+detail to address new problems or concerns.
+
+Each version is given a distinguishing version number. If the Program
+specifies that a certain numbered version of the GNU General Public
+License "or any later version" applies to it, you have the option
+of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation. If the Program does not specify a version number of
+the GNU General Public License, you may choose any version ever
+published by the Free Software Foundation.
+
+If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes
+you to choose that version for the Program.
+
+15. Disclaimer of Warranty.
+
+THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT
+WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT
+NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND
+PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE
+DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR
+OR CORRECTION.
+
+16. Limitation of Liability.
+
+IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR
+CONVEYS THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES,
+INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES
+ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING
+BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE
+OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE
+PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS), EVEN IF SUCH HOLDER
+OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+17. Interpretation of Sections 15 and 16.
+
+If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies
+a copy of the Program in return for a fee.
+
+                END OF TERMS AND CONDITIONS
+
+           How to Apply These Terms to Your New Programs
+
+If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make
+it free software which everyone can redistribute and change under
+these terms.
+
+To do so, attach the following notices to the program. It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+BootDroid
+Copyright (C) 2026 Official-RootDeck
+
+This program is free software: you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.
+
+Also add information on how to contact you by electronic and paper mail.
+
+BootDroid contact information:
+Electronic mail: rootdeckdev01@gmail.com
+Repository: https://github.com/Official-RootDeck/BootDroid
+Paper mail: Official-RootDeck does not publish a public postal mailing address.
+For correspondence requiring a postal address, contact Official-RootDeck by email first.
+</pre></div>
+</dialog>
+<dialog class="legal-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+<div class="dialog-head"><h2 id="privacyTitle">Privacy Policy</h2><button type="button" class="dialog-close" data-close aria-label="Close privacy policy">Close</button></div>
+<div class="dialog-content privacy-content"><h2>BootDroid Privacy Policy</h2>
+<p class="legal-effective">Effective date: December 14, 2026</p>
+<p>This Privacy Policy explains how BootDroid, developed by Official-RootDeck, handles information when you use the application and its related project channels.</p>
+<h3>1. Account and personal information</h3>
+<p>BootDroid does not require you to create a BootDroid account to use its core application features. Do not enter passwords, payment information or unrelated personal details into image names, labels, issue reports or diagnostic logs.</p>
+<h3>2. Information processed on your device</h3>
+<p>To provide its features, BootDroid may access files and storage locations that you select, and may process technical information such as Android version, device model, storage details, USB capability information, operation status and application diagnostic logs. This information may be needed to display compatibility information, manage image files, perform USB-related operations and troubleshoot errors.</p>
+<h3>3. Root access</h3>
+<p>BootDroid requires root access for privileged system and USB operations. Root access can allow an application to interact with sensitive parts of the device. Review root prompts carefully and grant access only when you understand the operation being requested.</p>
+<h3>4. Files and image contents</h3>
+<p>Disk images and other files you choose to manage are processed for the requested application operation. Image files can contain personal or sensitive information. Keep them secure and avoid sharing them unless you intend to disclose their contents.</p>
+<h3>5. Diagnostics and information you share</h3>
+<p>Application logs may contain device details, file paths, operation information or error messages. They should be treated as potentially sensitive. If you voluntarily send logs, screenshots or other information to Official-RootDeck through email or GitHub, that information will be received by the relevant communication provider and may be reviewed to respond to your request. Remove secrets and personal information before sharing.</p>
+<h3>6. Network connections and third-party services</h3>
+<p>When you open a release page, check for updates, download a build or use a third-party distribution platform, your device may communicate with that provider. GitHub, APKPure, Samsung, Amazon, F-Droid and other third parties operate under their own privacy policies. Official-RootDeck does not control their independent data practices.</p>
+<p>The information handled by a particular BootDroid build can depend on its included libraries, update components and configuration. Consult the source code and release documentation for the exact build to identify any optional analytics, crash-reporting or update services. Any such service must be disclosed here with its provider, purpose and relevant data categories before that service is enabled in a distributed build.</p>
+<h3>7. Data retention and security</h3>
+<p>Files and logs stored locally remain subject to your device's storage, backup and security settings. Information you submit through email or GitHub is subject to the retention and security practices of those providers. No software or transmission method can be guaranteed to be completely secure.</p>
+<h3>8. Children and sensitive information</h3>
+<p>Do not submit another person's private information or sensitive device data without permission. If you are unsure whether a diagnostic file contains private information, review it before sharing.</p>
+<h3>9. Your choices</h3>
+<p>You can choose which files to open or share, whether to submit diagnostic information, and whether to use third-party distribution or support channels. You can revoke root permission through your root-management application, although privileged features will no longer work.</p>
+<h3>10. Changes to this policy</h3>
+<p>Official-RootDeck may update this policy when the application changes. The effective date at the top will be revised when material changes are made. Review this page periodically and check the privacy information for the specific version you install.</p>
+<h3>11. Contact</h3>
+<p>For privacy questions or requests, contact <a href="mailto:rootdeckdev01@gmail.com">rootdeckdev01@gmail.com</a> or visit <a href="https://github.com/Official-RootDeck/BootDroid" target="_blank" rel="noopener noreferrer">the BootDroid repository</a>.</p>
+<p class="legal-disclaimer">This policy should be checked against the actual network behavior, dependencies and diagnostics configuration of each released APK before publication.</p></div>
+</dialog>
+
+<script>
+(() => {
+  const button = document.getElementById("menu");
+  const links = document.getElementById("links");
+  button.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Close" : "Menu";
+  });
+  links.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    links.classList.remove("open");
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = "Menu";
+  }));
+
+  document.querySelectorAll("[data-dialog]").forEach(trigger => {
+    trigger.addEventListener("click", () => {
+      const dialog = document.getElementById(trigger.dataset.dialog);
+      if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll(".legal-dialog").forEach(dialog => {
+    dialog.querySelectorAll("[data-close]").forEach(closeButton => {
+      closeButton.addEventListener("click", () => dialog.close());
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "name": "BootDroid",
+  "description": "Android disk-image management for creating, importing, inspecting, and organizing ISO/IMG files, with root-dependent USB Gadget emulation and OTG USB image writing on compatible devices.",
+}
